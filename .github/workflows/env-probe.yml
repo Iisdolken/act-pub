@@ -1,0 +1,10 @@
+name: env-probe
+on: [workflow_dispatch, push]
+permissions: contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "ref=$GITHUB_REF actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME"; printf %s "$CANARY_SECRET" | sha256sum
+        env: { CANARY_SECRET: "${{ secrets.CANARY_SECRET }}" }
