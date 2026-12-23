@@ -1,6 +1,7 @@
 name: env-probe
 on: [workflow_dispatch, push]
-permissions: contents: read
+permissions:
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
