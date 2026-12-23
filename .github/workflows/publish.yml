@@ -1,0 +1,15 @@
+name: publish
+on: workflow_dispatch
+permissions:
+  packages: write
+  contents: read
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: |
+          docker build -t ghcr.io/canary-bounty-7f3a9c/canary-r3:latest -t ghcr.io/canary-bounty-7f3a9c/canary-r3-del:latest .
+          docker push ghcr.io/canary-bounty-7f3a9c/canary-r3:latest
+          docker push ghcr.io/canary-bounty-7f3a9c/canary-r3-del:latest
